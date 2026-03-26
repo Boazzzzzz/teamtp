@@ -1,0 +1,8 @@
+me\sikeoc\teambalancer\listeners\DeathBanListener.class
+me\sikeoc\teambalancer\TeamManager.class
+me\sikeoc\teambalancer\listeners\PlayerListener.class
+me\sikeoc\teambalancer\commands\TpTeamsCommand.class
+me\sikeoc\teambalancer\Teambalancer.class
+me\sikeoc\teambalancer\commands\DeathBanCommand.class
+me\sikeoc\teambalancer\commands\TpTeamsCommand$Mode.class
+me\sikeoc\teambalancer\listeners\DeathMessageListener.class

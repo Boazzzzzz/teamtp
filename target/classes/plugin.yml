@@ -1,0 +1,26 @@
+name: Teambalancer
+main: me.sikeoc.teambalancer.Teambalancer
+version: 1.0
+api-version: 1.20
+commands:
+  tpteamson:
+    description: Start repeating team teleports every 20 seconds
+    permission: teambalancer.tpteamson
+    permission-message: You do not have permission to use /tpteamson.
+  tpteamsoff:
+    description: Stop repeating team teleports
+    permission: teambalancer.tpteamsoff
+    permission-message: You do not have permission to use /tpteamsoff.
+  tpteams:
+    description: Instantly teleport all players in end to their team spawn
+    permission: teambalancer.tpteams
+    permission-message: You do not have permission to use /tpteams.
+  deathbanon:
+    description: Enables deathban (bans for 7 days on death)
+    permission: teambalancer.deathbanon
+    permission-message: You do not have permission to use /deathbanon.
+  deathbanoff:
+    description: Disables deathban
+    permission: teambalancer.deathbanoff
+    permission-message: You do not have permission to use /deathbanoff.
+depend: [LuckPerms]
