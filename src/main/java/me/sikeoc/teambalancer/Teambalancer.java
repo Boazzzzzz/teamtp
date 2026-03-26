@@ -25,7 +25,7 @@ public class Teambalancer extends JavaPlugin {
         getCommand("deathbanon").setExecutor(new DeathBanCommand(this, true));
         getCommand("deathbanoff").setExecutor(new DeathBanCommand(this, false));
 
-        getLogger().info("Teambalancer initialized with groups: tropical, plains, snow");
+        getLogger().info("Teambalancer initialized with groups: africa, europe, america");
     }
 
     @Override
