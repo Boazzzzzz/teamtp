@@ -19,15 +19,15 @@ public class TeamManager {
     private final Random random = new Random();
 
     // Allowed groups
-    private static final String[] GROUPS = { "tropical", "plains", "snow" };
+    private static final String[] GROUPS = { "africa", "europe", "america" };
 
     // Round-robin index for assigning new players (resets on restart)
     private int nextGroupIndex = 0;
 
     // Spawn lists for each group
-    private List<Location> tropicalTeamSpawns;
-    private List<Location> plainsTeamSpawns;
-    private List<Location> snowTeamSpawns;
+    private List<Location> africaTeamSpawns;
+    private List<Location> europeTeamSpawns;
+    private List<Location> americaTeamSpawns;
 
     // Queue processing
     private final long intervalTicks = 10L;              // 0.5 seconds per player
@@ -48,46 +48,31 @@ public class TeamManager {
         World overworld = Bukkit.getWorld("world");
         if (overworld == null) return;
 
-        // Tropical (10)
-        tropicalTeamSpawns = List.of(
-                new Location(overworld, 596, 94, -655),
-                new Location(overworld, 522, 100, -775),
-                new Location(overworld, 473, 100, -882),
-                new Location(overworld, 619, 88, -924),
-                new Location(overworld, 746, 91, -942),
-                new Location(overworld, 874, 108, -883),
-                new Location(overworld, 899, 88, -769),
-                new Location(overworld, 232, 97, -773),
-                new Location(overworld, 332, 112, -1025),
-                new Location(overworld, 348, 95, -456)
+        // Africa (5)
+        africaTeamSpawns = List.of(
+                new Location(overworld, -87, 73, 928),
+                new Location(overworld, 565, 72, 1372),
+                new Location(overworld, 1401, 66, 1046),
+                new Location(overworld, 723, 74, 2089),
+                new Location(overworld, 366, 63, 502)
         );
 
-        // Plains (10)
-        plainsTeamSpawns = List.of(
-                new Location(overworld, 385, 89, 928),
-                new Location(overworld, 542, 95, 888),
-                new Location(overworld, 665, 101, 841),
-                new Location(overworld, 690, 102, 683),
-                new Location(overworld, 496, 103, 609),
-                new Location(overworld, 346, 86, 596),
-                new Location(overworld, 0, 114, 736),
-                new Location(overworld, -107, 81, 832),
-                new Location(overworld, 37, 78, 915),
-                new Location(overworld, 177, 88, 821)
+        // Europe (5)
+        europeTeamSpawns = List.of(
+                new Location(overworld, 875, 75, -619),
+                new Location(overworld, 1075, 67, -1044),
+                new Location(overworld, 931, 76, -1317),
+                new Location(overworld, 1797, 67, -798),
+                new Location(overworld, 1939, 65, -2017)
         );
 
-        // Snow (10)
-        snowTeamSpawns = List.of(
-                new Location(overworld, -523, 87, -266),
-                new Location(overworld, -561, 96, -373),
-                new Location(overworld, -681, 95, -394),
-                new Location(overworld, -847, 89, -343),
-                new Location(overworld, -943, 88, -207),
-                new Location(overworld, -985, 83, -95),
-                new Location(overworld, -987, 87, 9),
-                new Location(overworld, -915, 87, 146),
-                new Location(overworld, -699, 98, 229),
-                new Location(overworld, -608, 130, 125)
+        // America (5)
+        americaTeamSpawns = List.of(
+                new Location(overworld, -1976, 73, -1090),
+                new Location(overworld, -1338, 72, -1210),
+                new Location(overworld, -1190, 74, -374),
+                new Location(overworld, -784, 71, -820),
+                new Location(overworld, -386, 67, -242)
         );
     }
 
@@ -100,7 +85,9 @@ public class TeamManager {
         var legacyNodes = user.getNodes().stream()
                 .filter(n -> {
                     String key = n.getKey();
-                    return key.equalsIgnoreCase("group.light") || key.equalsIgnoreCase("group.dark");
+                    return key.equalsIgnoreCase("group.light") || key.equalsIgnoreCase("group.dark")
+                        || key.equalsIgnoreCase("group.tropical") || key.equalsIgnoreCase("group.plains")
+                        || key.equalsIgnoreCase("group.snow");
                 })
                 .collect(Collectors.toList());
         if (!legacyNodes.isEmpty()) {
@@ -108,11 +95,11 @@ public class TeamManager {
             luckPerms.getUserManager().saveUser(user);
         }
 
-        boolean hasTropical = hasGroup(user, "tropical");
-        boolean hasPlains   = hasGroup(user, "plains");
-        boolean hasSnow     = hasGroup(user, "snow");
+        boolean hasAfrica  = hasGroup(user, "africa");
+        boolean hasEurope  = hasGroup(user, "europe");
+        boolean hasAmerica = hasGroup(user, "america");
 
-        if (!hasTropical && !hasPlains && !hasSnow) {
+        if (!hasAfrica && !hasEurope && !hasAmerica) {
             String groupToAssign = GROUPS[nextGroupIndex];
             nextGroupIndex = (nextGroupIndex + 1) % GROUPS.length;
 
@@ -229,12 +216,12 @@ public class TeamManager {
     }
 
     private Location pickDestinationForPlayer(Player player) {
-        if (isInTeam(player, "tropical") && !tropicalTeamSpawns.isEmpty()) {
-            return tropicalTeamSpawns.get(random.nextInt(tropicalTeamSpawns.size()));
-        } else if (isInTeam(player, "plains") && !plainsTeamSpawns.isEmpty()) {
-            return plainsTeamSpawns.get(random.nextInt(plainsTeamSpawns.size()));
-        } else if (isInTeam(player, "snow") && !snowTeamSpawns.isEmpty()) {
-            return snowTeamSpawns.get(random.nextInt(snowTeamSpawns.size()));
+        if (isInTeam(player, "africa") && !africaTeamSpawns.isEmpty()) {
+            return africaTeamSpawns.get(random.nextInt(africaTeamSpawns.size()));
+        } else if (isInTeam(player, "europe") && !europeTeamSpawns.isEmpty()) {
+            return europeTeamSpawns.get(random.nextInt(europeTeamSpawns.size()));
+        } else if (isInTeam(player, "america") && !americaTeamSpawns.isEmpty()) {
+            return americaTeamSpawns.get(random.nextInt(americaTeamSpawns.size()));
         }
         return null;
     }
